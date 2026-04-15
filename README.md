@@ -1,42 +1,74 @@
-## Inspiration
-We we inspired to build Exstrahlen because of the long wait times in hospitals. From the personal experience of one of our teammates, who recently underwent a surgery, long hospital waiting times have become standard, and we're trying to change that.
+# Exstrahlen
 
-## What it does
-Our whole idea was to have an idea that indirectly improves wait time. We found that scans take a lot of time to analyze and must be done thousands of times per day. Thus, we wanted to answer the following questions. How can we make the work of radiologists faster, and how do we improve the wait times for patients?
+An AI-powered chest X-ray analysis tool that helps radiologists identify abnormalities faster, reducing diagnostic turnaround times and improving patient care.
 
-Utilizing our algorithm lets radiologists immediately jump to key patterns in a scan, saving them 30 seconds to a minute. That kind of efficiency gain is massive when multiplied over the 5000 scans that a radiologist may see each day. Improving this turnaround time means that patients can receive the care they need more quickly and can improve the quality of treatment.
+## Overview
 
-## How I built it
-The frontend utilizes js.vue, bootstrap, and the humaaans library. For our model, we used Google Cloud Platform's AutoML Vision platform as it wouldn't have been feasible to build our own Convolutional Neural Network to handle the task. We used an Express Node.JS server to connect our web app with the API.
+Radiologists can review thousands of scans per day. Exstrahlen uses a machine learning model trained on 117,000+ chest X-ray images to surface key patterns instantly — saving 30 seconds to a minute per scan. At scale, that efficiency gain translates directly into faster treatment for patients.
 
-## Challenges I ran into
-GCP documentation is confusing and led us to make a bunch of errors training the model. Finding training data is hard. Picking up a framework that was new to most of the team (Vue) was a big learning experience.
+> **Disclaimer:** Medical diagnostics should not be based solely on the results provided by this tool. Results are intended to assist in identifying abnormalities, not to replace professional medical judgment.
 
-## Accomplishments that I'm proud of
-Getting our model up and running and seeing the 90%+ recall and precision was really satisfying given the time we put into it. Our web app was drop dead gorgeous and was very effective at communicating it's purpose.
+## Features
 
-## What I learned
-Whenever you assume you can do something in x hours, realize that it will probably take up to 2x hours.
+- **Drag-and-drop upload** — intuitive X-ray image submission
+- **AI-powered analysis** — Google Cloud AutoML Vision model for pneumonia/abnormality detection
+- **Confidence scoring** — each prediction includes a confidence score to help clinicians assess reliability
+- **Responsive UI** — built with Vue.js and Bootstrap, with animated scroll transitions
 
-## What's next for Exstrahlen
-Right now we just return a confidence score, but we'd like to expand the model / UI to utilize bounding boxes so that radiologists can look at the scan and really understand what the model is seeing so that they can be more confident in it.
+## Tech Stack
 
+| Layer | Technology |
+|-------|------------|
+| Frontend | Vue.js 2, Vue Router, Bootstrap 4, Bootstrap-Vue |
+| Animation | AOS (Animate On Scroll) |
+| Backend | Node.js, Express |
+| ML Service | Google Cloud AutoML Vision API |
+| Build | Vue CLI 4 |
 
-By Shivam Pandey, Aliya Rajwani, Hrithvik Alex, Rikin Patel
+## Getting Started
 
-## Project setup
-```
+### Prerequisites
+
+- Node.js (v12+)
+- npm
+- A Google Cloud project with AutoML Vision enabled and a trained model
+
+### Installation
+
+```bash
 npm install
 ```
-### Compiles and hot-reloads for development
-```
+
+### Development
+
+```bash
+# Start the Vue dev server (hot-reloads on change)
 npm run serve
+
+# Start the Express API server (port 4000)
+node src/server.js
 ```
-### Compiles and minifies for production
-```
+
+### Production Build
+
+```bash
 npm run build
 ```
-### Lints and fixes files
-```
+
+### Lint
+
+```bash
 npm run lint
 ```
+
+## How It Works
+
+1. The user uploads a chest X-ray image via the drag-and-drop interface.
+2. The Vue frontend sends the image data to the Express backend (`POST /json`).
+3. The backend forwards the image to the Google Cloud AutoML prediction service.
+4. Predictions are returned with disease labels and confidence scores (threshold: 0.8).
+5. Results are displayed to the clinician to support their diagnosis.
+
+## Team
+
+Built by **Shivam Pandey**, **Aliya Rajwani**, **Hrithvik Alex**, and **Rikin Patel**.
